@@ -1,0 +1,56 @@
+export const services = [
+  { icon: 'architecture', title: 'Architecture & Planning', description: 'Concept development, space planning, schematic design, design development and architectural documentation.' },
+  { icon: 'interior', title: 'Interior Design & Fit-Out', description: 'Interior space planning, finish direction, detailing and fit-out coordination for residential and commercial spaces.' },
+  { icon: 'build', title: 'Design & Build', description: 'Coordinated design and construction delivery, with scope, cost, schedule and responsibilities defined at commencement.' },
+  { icon: 'construction', title: 'Construction & Renovation', description: 'Construction implementation, renovation and improvement works, subject to technical and regulatory requirements.' },
+  { icon: 'coordination', title: 'Project Coordination', description: 'Coordination of consultants, suppliers, trades and site activities to support design intent and project objectives.' },
+  { icon: 'commercial', title: 'Commercial & Specialty Spaces', description: 'Retail, office, hospitality and event-oriented environments, including fit-outs and purpose-built spaces.' },
+] as const
+
+export const stages = [
+  ['Discover', 'Understand client, site, objectives, constraints, budget parameters and intended outcomes.'],
+  ['Define', 'Translate the brief into scope, design direction, deliverables and preliminary program.'],
+  ['Design', 'Develop concepts and technical documentation, coordinating disciplines and client decisions.'],
+  ['Plan', 'Align scope, cost, schedule, procurement, responsibilities and implementation requirements.'],
+  ['Deliver', 'Coordinate construction or fit-out, monitor progress and resolve issues through agreed channels.'],
+  ['Close Out', 'Review completed works, address agreed punch-list items and organize handover documentation.'],
+] as const
+
+export const categories = ['All', 'Residential', 'Hospitality', 'Commercial', 'Workplace', 'Interiors'] as const
+
+export type Project = {
+  slug: string
+  name: string
+  category: Exclude<(typeof categories)[number], 'All'>
+  image: string
+  alt: string
+  description?: string
+  facts?: [string, string][]
+  gallery?: { src: string; alt: string }[]
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'gallery-mira-nila', name: 'Gallery Mira Nila', category: 'Hospitality',
+    image: '/images/presentation-015.jpg', alt: 'Gallery Mira Nila presentation photograph showing a glass facade behind mature trees',
+    description: 'Gallery Mira Nila is a 415 sqm multi-purpose events space in Cubao, Quezon City. The studio’s scope covered design and construction.',
+    facts: [
+      ['Type', 'Events venue / multi-purpose events space'],
+      ['Location', 'Cubao, Quezon City'],
+      ['Floor area', '415 sqm'],
+      ['Scope', 'Design and construction'],
+      ['Source status', 'Construction completed in profile'],
+    ],
+    gallery: [
+      { src: '/images/presentation-007.jpg', alt: 'Wide presentation crop of the Gallery Mira Nila facade and canopy' },
+      { src: '/images/presentation-017.jpg', alt: 'Mobile presentation crop of Gallery Mira Nila among the trees' },
+    ],
+  },
+  { slug: 'cleo-by-the-blue-leaf', name: 'Cleo by The Blue Leaf', category: 'Hospitality', image: '/images/presentation-008.jpg', alt: 'Presentation photograph of a detailed interior ceiling at Cleo by The Blue Leaf' },
+  { slug: 'sedano-resthouse', name: 'Sedaño Resthouse', category: 'Residential', image: '/images/presentation-009.jpg', alt: 'Presentation photograph of the Sedaño Resthouse exterior with dark-framed windows' },
+  { slug: 'mendoza-residences', name: 'Mendoza Residences', category: 'Residential', image: '/images/presentation-010.jpg', alt: 'Presentation photograph of the Mendoza Residences facade' },
+  { slug: 'gajitos-mendoza-residences', name: 'Gajitos–Mendoza Residences', category: 'Residential', image: '/images/presentation-011.jpg', alt: 'Presentation photograph of the Gajitos–Mendoza Residences exterior' },
+  { slug: 'filomena-residences', name: 'Filomena Residences', category: 'Residential', image: '/images/presentation-012.jpg', alt: 'Presentation photograph of the Filomena Residences exterior' },
+  { slug: 'west-gallery-place', name: 'West Gallery Place', category: 'Interiors', image: '/images/presentation-013.jpg', alt: 'Presentation photograph of an interior at West Gallery Place' },
+  { slug: 'akaba-pop-up-store', name: 'Akaba Pop-Up Store', category: 'Commercial', image: '/images/presentation-014.jpg', alt: 'Presentation photograph of the Akaba Pop-Up Store’s angular exterior' },
+]
