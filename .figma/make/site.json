@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Explore MCL Design and Build Studio’s architecture, interior design, construction services, project portfolio, and inquiry options for thoughtful spaces in Manila.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
