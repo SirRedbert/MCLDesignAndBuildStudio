@@ -235,7 +235,7 @@ function Home() {
           </div>
         </div>
         <figure className="relative min-w-0 overflow-hidden">
-          <Photo src="/images/tropical-interior.webp" srcSet="/images/tropical-interior-small.webp 720w, /images/tropical-interior.webp 1280w" sizes="(min-width: 1024px) 54vw, 100vw" alt="Illustrative tropical Filipino-inspired living room with teak beams, woven rattan chairs and a lush garden beyond the windows" className="aspect-[1.28] w-full object-center sm:aspect-[1.55] lg:absolute lg:inset-0 lg:h-full lg:w-full lg:aspect-auto" eager />
+          <Photo src="/images/home-courtyard.webp" alt="A tropical courtyard with arched doorways, a tiled roof, and string lights over a covered patio" className="aspect-[1.28] w-full object-center sm:aspect-[1.55] lg:absolute lg:inset-0 lg:h-full lg:w-full lg:aspect-auto" eager />
           <figcaption className="absolute right-0 bottom-0 max-w-full bg-charcoal px-4 py-2 text-[12px] font-semibold uppercase tracking-[.12em] text-ivory sm:px-5">Design inspiration / Tropical Filipino</figcaption>
         </figure>
       </div>
