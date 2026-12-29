@@ -279,6 +279,17 @@ function Services() {
   return <><PageHead label="What we do" title="Our services.">From the first plans to the final details, we bring design and construction together around the needs of each project.</PageHead><section aria-label="Service areas" className={`${shell} ${space}`}><ServicesGrid /></section><Cta /></>
 }
 
+const portfolioCovers: Record<string, string> = {
+  'gallery-mira-nila': '/images/gallery-mira-nila-portfolio.webp',
+  'cleo-by-the-blue-leaf': '/images/cleo-by-the-blue-leaf-portfolio.webp',
+  'sedano-resthouse': '/images/sedano-resthouse-portfolio.webp',
+  'mendoza-residences': '/images/mendoza-residences-portfolio.webp',
+  'gajitos-mendoza-residences': '/images/gajitos-mendoza-residences-portfolio.webp',
+  'filomena-residences': '/images/filomena-residences-portfolio.webp',
+  'west-gallery-place': '/images/west-gallery-place-portfolio.webp',
+  'akaba-pop-up-store': '/images/akaba-pop-up-store-portfolio.webp',
+}
+
 function Projects() {
   const [category, setCategory] = useState<(typeof categories)[number]>('All')
   const filtered = projects.filter(project => category === 'All' || project.category === category)
@@ -289,12 +300,11 @@ function Projects() {
         {categories.map(option => <button key={option} type="button" aria-pressed={category === option} onClick={() => setCategory(option)} className={`min-h-11 border px-4 text-sm font-bold transition-colors ${category === option ? 'border-charcoal bg-charcoal text-ivory' : 'border-teak/45 hover:bg-sand'}`}>{option}</button>)}
       </div>
       <p className="my-5 text-sm text-muted" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'} · Imagery from the studio presentation, pending publication approval.</p>
-      {filtered.length ? <div className="grid items-start gap-x-8 gap-y-11 sm:grid-cols-2">{filtered.map((project, i) => (
-        <ProjectCard key={project.slug} project={project} index={i} cover={project.slug === 'gallery-mira-nila' ? {
-          src: '/images/gallery-mira-nila-portfolio.webp',
-          alt: 'Gallery Mira Nila entrance and glass canopy beside a mature tree',
-        } : undefined} />
-      ))}</div> : <div className="border border-teak/25 bg-sand/35 p-8"><p className="text-base">No {category.toLowerCase()} projects are listed yet.</p><button type="button" className="mt-2 min-h-11 text-sm font-bold text-deep-teak underline underline-offset-4" onClick={() => setCategory('All')}>Show all projects</button></div>}
+      {filtered.length ? <div className="grid items-start gap-x-8 gap-y-11 sm:grid-cols-2">{filtered.map((project, i) => {
+        const src = portfolioCovers[project.slug]
+        const alt = project.slug === 'gallery-mira-nila' ? 'Gallery Mira Nila entrance and glass canopy beside a mature tree' : project.alt
+        return <ProjectCard key={project.slug} project={project} index={i} cover={src ? { src, alt } : undefined} />
+      })}</div> : <div className="border border-teak/25 bg-sand/35 p-8"><p className="text-base">No {category.toLowerCase()} projects are listed yet.</p><button type="button" className="mt-2 min-h-11 text-sm font-bold text-deep-teak underline underline-offset-4" onClick={() => setCategory('All')}>Show all projects</button></div>}
     </section>
     <Cta />
   </>
