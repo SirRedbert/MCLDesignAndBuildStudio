@@ -197,7 +197,7 @@ function ProjectCard({ project, index = 0, featured = false, cover }: { project:
     <Link href={`/projects/${project.slug}`} className="group block border-b border-teak/35 pb-4">
       <div className={`relative overflow-hidden bg-sand ${featured ? 'aspect-[1.38]' : index % 4 === 0 || index % 4 === 3 ? 'aspect-[1.42]' : 'aspect-[1.62]'}`}>
         <Photo src={cover?.src ?? project.image} alt={cover?.alt ?? project.alt} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.035]" />
-        <span className="absolute right-0 bottom-0 bg-ivory px-2.5 py-1.5 text-[12px] font-semibold text-charcoal">Presentation reference</span>
+        <span className="absolute right-0 bottom-0 bg-ivory px-2.5 py-1.5 text-[12px] font-semibold text-charcoal">{project.photoCredit ?? 'Presentation reference'}</span>
       </div>
       <div className="mt-4 flex items-end justify-between gap-3">
         <div className="min-w-0"><p className="mb-2 text-sm font-bold uppercase tracking-[.1em] text-deep-teak">{project.category}</p><h3 className={`${titleStyle} text-[clamp(1.9rem,3.25vw,3.25rem)]`}>{project.name}</h3></div>
@@ -299,7 +299,7 @@ function Projects() {
       <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2 border-b border-teak/25 pb-6">
         {categories.map(option => <button key={option} type="button" aria-pressed={category === option} onClick={() => setCategory(option)} className={`min-h-11 border px-4 text-sm font-bold transition-colors ${category === option ? 'border-charcoal bg-charcoal text-ivory' : 'border-teak/45 hover:bg-sand'}`}>{option}</button>)}
       </div>
-      <p className="my-5 text-sm text-muted" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'} · Imagery from the studio presentation, pending publication approval.</p>
+      <p className="my-5 text-sm text-muted" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'} · Project imagery pending publication approval.</p>
       {filtered.length ? <div className="grid items-start gap-x-8 gap-y-11 sm:grid-cols-2">{filtered.map((project, i) => {
         const src = portfolioCovers[project.slug]
         const alt = project.slug === 'gallery-mira-nila' ? 'Gallery Mira Nila entrance and glass canopy beside a mature tree' : project.alt
@@ -318,7 +318,7 @@ function ProjectDetail({ project }: { project: Project }) {
       <div className="mt-7 grid gap-8 lg:grid-cols-[1.18fr_.82fr] lg:items-center lg:gap-14">
         <figure>
           <Photo src={cover ?? project.image} alt={project.alt} className="aspect-[1.42] w-full" eager />
-          <figcaption className="mt-3 text-sm text-muted">{cover ? 'Studio-supplied project photograph' : 'Studio presentation reference'} · Publication approval pending.</figcaption>
+          <figcaption className="mt-3 text-sm text-muted">{project.photoCredit ?? (cover ? 'Studio-supplied project photograph' : 'Studio presentation reference')} · Publication approval pending.</figcaption>
         </figure>
         <div>
           <Eyebrow>{project.category}</Eyebrow>

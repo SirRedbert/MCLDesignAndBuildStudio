@@ -24,6 +24,7 @@ export type Project = {
   category: Exclude<(typeof categories)[number], 'All'>
   image: string
   alt: string
+  photoCredit?: string
   description?: string
   facts?: [string, string][]
   gallery?: { src: string; alt: string }[]
@@ -60,4 +61,11 @@ export const projects: Project[] = [
     ],
   },
   { slug: 'akaba-pop-up-store', name: 'Akaba Pop-Up Store', category: 'Commercial', image: '/images/presentation-014.jpg', alt: 'Presentation photograph of the Akaba Pop-Up Store’s angular exterior' },
+  {
+    slug: 'saluta-residences', name: 'Saluta Residences', category: 'Residential',
+    image: '/images/saluta-residences-exterior.webp',
+    alt: 'Saluta Residences exterior with woven wall panels, a covered balcony, and a broad sloped roof',
+    photoCredit: 'Studio-supplied photo',
+    description: 'Additional project details are not yet available.',
+  },
 ]
