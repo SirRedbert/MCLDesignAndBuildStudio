@@ -68,4 +68,11 @@ export const projects: Project[] = [
     photoCredit: 'Studio-supplied photo',
     description: 'Additional project details are not yet available.',
   },
+  {
+    slug: 'zafranco-comercial', name: 'Zafranco Comercial', category: 'Commercial',
+    image: '/images/zafranco-comercial-rendering.webp',
+    alt: 'Architectural rendering of Zafranco Comercial showing a two-story facade with wood accents and a recessed balcony',
+    photoCredit: 'Architectural rendering',
+    description: 'Additional project details are not yet available.',
+  },
 ]
