@@ -330,6 +330,15 @@ function ProjectDetail({ project }: { project: Project }) {
           <div className="mt-5"><TextLink to={`/contact?project=${encodeURIComponent(project.name)}`}>Inquire about a similar project</TextLink></div>
         </div>
       </div>
+      {project.slug === 'filomena-residences' && (
+        <div className="mt-10 border-t border-teak/25 pt-7 sm:mt-14">
+          <Eyebrow>Project gallery</Eyebrow>
+          <div className="mt-5 grid items-start gap-5 sm:grid-cols-[.56fr_1fr]">
+            <Photo src="/images/filomena-residences-rear-facade.webp" alt="Rear facade of Filomena Residences with timber accents and black-framed windows" className="aspect-[636/852] w-full" />
+            <Photo src="/images/filomena-residences-covered-patio.webp" alt="Covered patio at Filomena Residences with a wood-paneled ceiling and glazed doors facing the garden" className="aspect-[898/676] w-full" />
+          </div>
+        </div>
+      )}
     </section>
     {!!project.gallery?.length && <section className="border-t border-teak/25 bg-sand/40 py-12 sm:py-16"><div className={shell}><Eyebrow>Project gallery</Eyebrow><div className="mt-5 grid items-start gap-5 sm:grid-cols-2">{project.gallery.map(image => <Photo key={image.src} src={image.src} alt={image.alt} className="h-auto max-h-[34rem] w-auto max-w-full" />)}</div></div></section>}
     <Cta />
