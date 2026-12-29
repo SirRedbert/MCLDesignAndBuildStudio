@@ -330,6 +330,24 @@ function ProjectDetail({ project }: { project: Project }) {
           <div className="mt-5"><TextLink to={`/contact?project=${encodeURIComponent(project.name)}`}>Inquire about a similar project</TextLink></div>
         </div>
       </div>
+      {project.slug === 'gallery-mira-nila' && (
+        <div className="mt-10 border-t border-teak/25 pt-7 sm:mt-14">
+          <Eyebrow>Project gallery</Eyebrow>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2">
+            {[
+              ['event-hall', 'Event hall at Gallery Mira Nila with timber trusses, arched windows, and set dining tables'],
+              ['courtyard', 'Gallery Mira Nila courtyard with a tiled roof and string lights over the terrace'],
+            ].map(([name, alt]) => <Photo key={name} src={`/images/gallery-mira-nila-${name}.webp`} alt={alt} className="aspect-[1.44] w-full" />)}
+          </div>
+          <div className="mt-5 grid items-start gap-5 sm:grid-cols-[.88fr_1fr]">
+            <Photo src="/images/gallery-mira-nila-lounge.webp" alt="Lounge at Gallery Mira Nila with curved seating and patterned floor tiles" className="aspect-[517/723] w-full" />
+            <div className="grid gap-5">
+              <Photo src="/images/gallery-mira-nila-arched-interior.webp" alt="Backlit arched doors and framed artwork in a Gallery Mira Nila interior" className="aspect-[778/521] w-full" />
+              <Photo src="/images/gallery-mira-nila-vanity.webp" alt="Double vanity at Gallery Mira Nila with geometric teal tiles and round mirrors" className="aspect-[778/433] w-full" />
+            </div>
+          </div>
+        </div>
+      )}
       {project.slug === 'filomena-residences' && (
         <div className="mt-10 border-t border-teak/25 pt-7 sm:mt-14">
           <Eyebrow>Project gallery</Eyebrow>
