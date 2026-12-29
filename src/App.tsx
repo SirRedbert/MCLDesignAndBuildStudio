@@ -329,6 +329,18 @@ function ProjectDetail({ project }: { project: Project }) {
           <p className={`${textStyle} mt-5`}>{project.description ?? 'This project is listed in the studio’s presentation. Further details are not yet available for publication.'}</p>
           <div className="mt-5"><TextLink to={`/contact?project=${encodeURIComponent(project.name)}`}>Inquire about a similar project</TextLink></div>
         </div>
+        {project.slug === 'saluta-residences' && (
+          <div className="border-t border-teak/25 pt-7 lg:col-span-2">
+            <Eyebrow>Project gallery</Eyebrow>
+            <div className="mt-5 grid gap-5 sm:grid-cols-3">
+              {[
+                ['woven-facade', 'Closer view of the woven wall panels and black-framed windows at Saluta Residences'],
+                ['roof-and-balcony', 'Angled view of the projecting roof and covered balcony at Saluta Residences'],
+                ['front-elevation', 'Front view of Saluta Residences with its open ground-floor terrace and concrete steps'],
+              ].map(([name, alt]) => <Photo key={name} src={`/images/saluta-residences-${name}.webp`} alt={alt} className="aspect-[4/3] w-full" />)}
+            </div>
+          </div>
+        )}
       </div>
       {project.slug === 'gallery-mira-nila' && (
         <div className="mt-10 border-t border-teak/25 pt-7 sm:mt-14">
