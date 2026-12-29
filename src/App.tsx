@@ -342,6 +342,20 @@ function ProjectDetail({ project }: { project: Project }) {
           </div>
         )}
       </div>
+      {project.slug === 'fortpalm-spring' && (
+        <div className="mt-10 border-t border-teak/25 pt-7 sm:mt-14">
+          <Eyebrow>Project gallery</Eyebrow>
+          <div className="mt-5 grid items-start gap-5 sm:grid-cols-[1fr_1fr_1.75fr]">
+            {[
+              ['shower', 'Bathroom at Fortpalm Spring with a black-framed glass shower enclosure', 'aspect-[355/472]'],
+              ['vanity', 'Fortpalm Spring bathroom vanity with a vessel sink, rounded mirror, and floating shelves', 'aspect-[355/474]'],
+              ['workspace', 'Workspace at Fortpalm Spring with built-in white cabinetry, open shelves, and a desk chair', 'aspect-[623/472]'],
+            ].map(([name, alt, aspect]) => (
+              <Photo key={name} src={`/images/fortpalm-spring-${name}.webp`} alt={alt} className={`${aspect} w-full`} />
+            ))}
+          </div>
+        </div>
+      )}
       {project.slug === 'gallery-mira-nila' && (
         <div className="mt-10 border-t border-teak/25 pt-7 sm:mt-14">
           <Eyebrow>Project gallery</Eyebrow>
