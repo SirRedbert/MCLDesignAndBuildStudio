@@ -43,7 +43,22 @@ export const projects: Project[] = [
       ['Source status', 'Construction completed in profile'],
     ],
   },
-  { slug: 'cleo-by-the-blue-leaf', name: 'Cleo by The Blue Leaf', category: 'Hospitality', image: '/images/presentation-008.jpg', alt: 'Presentation photograph of a detailed interior ceiling at Cleo by The Blue Leaf' },
+  {
+    slug: 'cleo-by-the-blue-leaf', name: 'Cleo by The Blue Leaf', category: 'Hospitality',
+    image: '/images/presentation-008.jpg', alt: 'Presentation photograph of a detailed interior ceiling at Cleo by The Blue Leaf',
+    gallery: [
+      { src: '/images/cleo-lounge-wide.webp', alt: 'Cleo lounge with mustard chairs, dark sofas, and marble-topped tables' },
+      { src: '/images/cleo-lounge-angle.webp', alt: 'Alternate view of the lounge showing globe lighting and dark slatted walls' },
+      { src: '/images/cleo-lounge-arches.webp', alt: 'Lounge seating beside three illuminated arched display niches' },
+      { src: '/images/cleo-dressing-room.webp', alt: 'Dressing room with an illuminated arched mirror and checkerboard flooring' },
+      { src: '/images/cleo-workspace.webp', alt: 'Workspace with arched interior windows, a shared desk, and dark built-in cabinets' },
+      { src: '/images/cleo-sitting-room.webp', alt: 'Sitting room with blue armchairs, a dark sofa, and mirrored wall panels' },
+      { src: '/images/cleo-private-vanity.webp', alt: 'Bathroom with an oval mirror, marble vanity, and frameless glass shower' },
+      { src: '/images/cleo-pedestal-basin.webp', alt: 'Pedestal basin under a brass pendant beside an arched window' },
+      { src: '/images/cleo-pink-vanity.webp', alt: 'Rose-toned washroom with a long vanity and checkerboard floor' },
+      { src: '/images/cleo-dark-washroom.webp', alt: 'Dark-paneled washroom with a white double vanity and checkerboard floor' },
+    ],
+  },
   { slug: 'sedano-resthouse', name: 'Sedaño Resthouse', category: 'Residential', image: '/images/presentation-009.jpg', alt: 'Presentation photograph of the Sedaño Resthouse exterior with dark-framed windows' },
   {
     slug: 'mendoza-residences', name: 'Mendoza Residences', category: 'Residential',

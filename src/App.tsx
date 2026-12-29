@@ -312,6 +312,7 @@ function Projects() {
 
 function ProjectDetail({ project }: { project: Project }) {
   const cover = portfolioCovers[project.slug]
+  const isCleoGallery = project.slug === 'cleo-by-the-blue-leaf'
   return <>
     <section className={`${shell} pt-6 pb-12 lg:pt-8 lg:pb-20`}>
       <TextLink to="/projects">All projects</TextLink>
@@ -406,7 +407,22 @@ function ProjectDetail({ project }: { project: Project }) {
         </div>
       )}
     </section>
-    {!!project.gallery?.length && <section className="border-t border-teak/25 bg-sand/40 py-12 sm:py-16"><div className={shell}><Eyebrow>Project gallery</Eyebrow><div className="mt-5 grid items-start gap-5 sm:grid-cols-2">{project.gallery.map(image => <Photo key={image.src} src={image.src} alt={image.alt} className="h-auto max-h-[34rem] w-auto max-w-full" />)}</div></div></section>}
+    {!!project.gallery?.length && (
+      <section className="border-t border-teak/25 bg-sand/40 py-12 sm:py-16">
+        <div className={shell}>
+          <Eyebrow>Project gallery</Eyebrow>
+          <div className={`mt-5 grid items-start gap-5 ${isCleoGallery ? 'sm:grid-cols-12' : 'sm:grid-cols-2'}`}>
+            {project.gallery.map((image, index) => {
+              const galleryStyle = index === 0 ? 'aspect-[4/3] sm:col-span-8'
+                : index === 1 ? 'aspect-[3/4] sm:col-span-4'
+                : index < 4 ? 'aspect-[4/3] sm:col-span-6'
+                : 'aspect-[3/4] sm:col-span-4'
+              return <Photo key={image.src} src={image.src} alt={image.alt} className={isCleoGallery ? `w-full ${galleryStyle}` : 'h-auto max-h-[34rem] w-auto max-w-full'} />
+            })}
+          </div>
+        </div>
+      </section>
+    )}
     <Cta />
   </>
 }
