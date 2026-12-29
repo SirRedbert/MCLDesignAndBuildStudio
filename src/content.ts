@@ -27,7 +27,7 @@ export type Project = {
   photoCredit?: string
   description?: string
   facts?: [string, string][]
-  gallery?: { src: string; alt: string }[]
+  gallery?: { src: string; alt: string; layout?: 'feature' | 'landscape' | 'portrait' }[]
 }
 
 export const projects: Project[] = [
@@ -47,16 +47,22 @@ export const projects: Project[] = [
     slug: 'cleo-by-the-blue-leaf', name: 'Cleo by The Blue Leaf', category: 'Hospitality',
     image: '/images/presentation-008.jpg', alt: 'Presentation photograph of a detailed interior ceiling at Cleo by The Blue Leaf',
     gallery: [
-      { src: '/images/cleo-lounge-wide.webp', alt: 'Cleo lounge with mustard chairs, dark sofas, and marble-topped tables' },
+      { src: '/images/cleo-lounge-wide.webp', alt: 'Cleo lounge with mustard chairs, dark sofas, and marble-topped tables', layout: 'feature' },
       { src: '/images/cleo-lounge-angle.webp', alt: 'Alternate view of the lounge showing globe lighting and dark slatted walls' },
-      { src: '/images/cleo-lounge-arches.webp', alt: 'Lounge seating beside three illuminated arched display niches' },
-      { src: '/images/cleo-dressing-room.webp', alt: 'Dressing room with an illuminated arched mirror and checkerboard flooring' },
+      { src: '/images/cleo-lounge-arches.webp', alt: 'Lounge seating beside three illuminated arched display niches', layout: 'landscape' },
+      { src: '/images/cleo-dressing-room.webp', alt: 'Dressing room with an illuminated arched mirror and checkerboard flooring', layout: 'landscape' },
       { src: '/images/cleo-workspace.webp', alt: 'Workspace with arched interior windows, a shared desk, and dark built-in cabinets' },
       { src: '/images/cleo-sitting-room.webp', alt: 'Sitting room with blue armchairs, a dark sofa, and mirrored wall panels' },
       { src: '/images/cleo-private-vanity.webp', alt: 'Bathroom with an oval mirror, marble vanity, and frameless glass shower' },
       { src: '/images/cleo-pedestal-basin.webp', alt: 'Pedestal basin under a brass pendant beside an arched window' },
       { src: '/images/cleo-pink-vanity.webp', alt: 'Rose-toned washroom with a long vanity and checkerboard floor' },
       { src: '/images/cleo-dark-washroom.webp', alt: 'Dark-paneled washroom with a white double vanity and checkerboard floor' },
+      { src: '/images/cleo-dressing-vanity.webp', alt: 'Dressing vanity with pink stools, cove lighting, and a checkerboard floor' },
+      { src: '/images/cleo-event-foyer.webp', alt: 'Event foyer with sculpted ceiling details, curved columns, and an illuminated feature wall', layout: 'feature' },
+      { src: '/images/cleo-mirrored-corridor.webp', alt: 'Mirrored corridor with dark wall paneling, patterned tile, and a chandelier' },
+      { src: '/images/cleo-lounge-tables.webp', alt: 'Lounge with marble-topped tables, dark sofas, and arched display niches', layout: 'feature' },
+      { src: '/images/cleo-arched-display.webp', alt: 'Two mustard armchairs beneath three illuminated arched display niches', layout: 'landscape' },
+      { src: '/images/cleo-sitting-room-wide.webp', alt: 'Wide view of the sitting room with blue armchairs, tall windows, and a mirrored wall', layout: 'landscape' },
     ],
   },
   { slug: 'sedano-resthouse', name: 'Sedaño Resthouse', category: 'Residential', image: '/images/presentation-009.jpg', alt: 'Presentation photograph of the Sedaño Resthouse exterior with dark-framed windows' },

@@ -412,11 +412,12 @@ function ProjectDetail({ project }: { project: Project }) {
         <div className={shell}>
           <Eyebrow>Project gallery</Eyebrow>
           <div className={`mt-5 grid items-start gap-5 ${isCleoGallery ? 'sm:grid-cols-12' : 'sm:grid-cols-2'}`}>
-            {project.gallery.map((image, index) => {
-              const galleryStyle = index === 0 ? 'aspect-[4/3] sm:col-span-8'
-                : index === 1 ? 'aspect-[3/4] sm:col-span-4'
-                : index < 4 ? 'aspect-[4/3] sm:col-span-6'
-                : 'aspect-[3/4] sm:col-span-4'
+            {project.gallery.map(image => {
+              const galleryStyle = {
+                feature: 'aspect-[4/3] sm:col-span-8',
+                landscape: 'aspect-[4/3] sm:col-span-6',
+                portrait: 'aspect-[3/4] sm:col-span-4',
+              }[image.layout ?? 'portrait']
               return <Photo key={image.src} src={image.src} alt={image.alt} className={isCleoGallery ? `w-full ${galleryStyle}` : 'h-auto max-h-[34rem] w-auto max-w-full'} />
             })}
           </div>
