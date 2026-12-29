@@ -192,11 +192,11 @@ function ServicesGrid({ preview = false }: { preview?: boolean }) {
   </div>
 }
 
-function ProjectCard({ project, index = 0, featured = false }: { project: Project; index?: number; featured?: boolean }) {
+function ProjectCard({ project, index = 0, featured = false, cover }: { project: Project; index?: number; featured?: boolean; cover?: { src: string; alt: string } }) {
   return <article className="min-w-0">
     <Link href={`/projects/${project.slug}`} className="group block border-b border-teak/35 pb-4">
       <div className={`relative overflow-hidden bg-sand ${featured ? 'aspect-[1.38]' : index % 4 === 0 || index % 4 === 3 ? 'aspect-[1.42]' : 'aspect-[1.62]'}`}>
-        <Photo src={project.image} alt={project.alt} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.035]" />
+        <Photo src={cover?.src ?? project.image} alt={cover?.alt ?? project.alt} className="h-full w-full transition-transform duration-500 group-hover:scale-[1.035]" />
         <span className="absolute right-0 bottom-0 bg-ivory px-2.5 py-1.5 text-[12px] font-semibold text-charcoal">Presentation reference</span>
       </div>
       <div className="mt-4 flex items-end justify-between gap-3">
@@ -289,7 +289,12 @@ function Projects() {
         {categories.map(option => <button key={option} type="button" aria-pressed={category === option} onClick={() => setCategory(option)} className={`min-h-11 border px-4 text-sm font-bold transition-colors ${category === option ? 'border-charcoal bg-charcoal text-ivory' : 'border-teak/45 hover:bg-sand'}`}>{option}</button>)}
       </div>
       <p className="my-5 text-sm text-muted" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'} · Imagery from the studio presentation, pending publication approval.</p>
-      {filtered.length ? <div className="grid items-start gap-x-8 gap-y-11 sm:grid-cols-2">{filtered.map((project, i) => <ProjectCard key={project.slug} project={project} index={i} />)}</div> : <div className="border border-teak/25 bg-sand/35 p-8"><p className="text-base">No {category.toLowerCase()} projects are listed yet.</p><button type="button" className="mt-2 min-h-11 text-sm font-bold text-deep-teak underline underline-offset-4" onClick={() => setCategory('All')}>Show all projects</button></div>}
+      {filtered.length ? <div className="grid items-start gap-x-8 gap-y-11 sm:grid-cols-2">{filtered.map((project, i) => (
+        <ProjectCard key={project.slug} project={project} index={i} cover={project.slug === 'gallery-mira-nila' ? {
+          src: '/images/gallery-mira-nila-portfolio.webp',
+          alt: 'Gallery Mira Nila entrance and glass canopy beside a mature tree',
+        } : undefined} />
+      ))}</div> : <div className="border border-teak/25 bg-sand/35 p-8"><p className="text-base">No {category.toLowerCase()} projects are listed yet.</p><button type="button" className="mt-2 min-h-11 text-sm font-bold text-deep-teak underline underline-offset-4" onClick={() => setCategory('All')}>Show all projects</button></div>}
     </section>
     <Cta />
   </>
