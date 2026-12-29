@@ -41,16 +41,23 @@ export const projects: Project[] = [
       ['Scope', 'Design and construction'],
       ['Source status', 'Construction completed in profile'],
     ],
-    gallery: [
-      { src: '/images/presentation-007.jpg', alt: 'Wide presentation crop of the Gallery Mira Nila facade and canopy' },
-      { src: '/images/presentation-017.jpg', alt: 'Mobile presentation crop of Gallery Mira Nila among the trees' },
-    ],
   },
   { slug: 'cleo-by-the-blue-leaf', name: 'Cleo by The Blue Leaf', category: 'Hospitality', image: '/images/presentation-008.jpg', alt: 'Presentation photograph of a detailed interior ceiling at Cleo by The Blue Leaf' },
   { slug: 'sedano-resthouse', name: 'Sedaño Resthouse', category: 'Residential', image: '/images/presentation-009.jpg', alt: 'Presentation photograph of the Sedaño Resthouse exterior with dark-framed windows' },
-  { slug: 'mendoza-residences', name: 'Mendoza Residences', category: 'Residential', image: '/images/presentation-010.jpg', alt: 'Presentation photograph of the Mendoza Residences facade' },
+  {
+    slug: 'mendoza-residences', name: 'Mendoza Residences', category: 'Residential',
+    image: '/images/presentation-010.jpg', alt: 'Presentation photograph of the Mendoza Residences facade',
+    gallery: [{ src: '/images/mendoza-residences-interior.webp', alt: 'Tall windows and pendant lights above the stair at Mendoza Residences' }],
+  },
   { slug: 'gajitos-mendoza-residences', name: 'Gajitos–Mendoza Residences', category: 'Residential', image: '/images/presentation-011.jpg', alt: 'Presentation photograph of the Gajitos–Mendoza Residences exterior' },
   { slug: 'filomena-residences', name: 'Filomena Residences', category: 'Residential', image: '/images/presentation-012.jpg', alt: 'Presentation photograph of the Filomena Residences exterior' },
-  { slug: 'west-gallery-place', name: 'West Gallery Place', category: 'Interiors', image: '/images/presentation-013.jpg', alt: 'Presentation photograph of an interior at West Gallery Place' },
+  {
+    slug: 'west-gallery-place', name: 'West Gallery Place', category: 'Interiors',
+    image: '/images/presentation-013.jpg', alt: 'Presentation photograph of an interior at West Gallery Place',
+    gallery: [
+      { src: '/images/west-gallery-place-media-wall.webp', alt: 'Built-in cabinetry and media wall at West Gallery Place' },
+      { src: '/images/west-gallery-place-desk.webp', alt: 'Built-in desk beneath a curtained window at West Gallery Place' },
+    ],
+  },
   { slug: 'akaba-pop-up-store', name: 'Akaba Pop-Up Store', category: 'Commercial', image: '/images/presentation-014.jpg', alt: 'Presentation photograph of the Akaba Pop-Up Store’s angular exterior' },
 ]

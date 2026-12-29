@@ -311,13 +311,14 @@ function Projects() {
 }
 
 function ProjectDetail({ project }: { project: Project }) {
+  const cover = portfolioCovers[project.slug]
   return <>
     <section className={`${shell} pt-6 pb-12 lg:pt-8 lg:pb-20`}>
       <TextLink to="/projects">All projects</TextLink>
       <div className="mt-7 grid gap-8 lg:grid-cols-[1.18fr_.82fr] lg:items-center lg:gap-14">
         <figure>
-          <Photo src={project.image} alt={project.alt} className="aspect-[1.42] w-full" eager />
-          <figcaption className="mt-3 text-sm text-muted">Studio presentation reference · Publication approval pending.</figcaption>
+          <Photo src={cover ?? project.image} alt={project.alt} className="aspect-[1.42] w-full" eager />
+          <figcaption className="mt-3 text-sm text-muted">{cover ? 'Studio-supplied project photograph' : 'Studio presentation reference'} · Publication approval pending.</figcaption>
         </figure>
         <div>
           <Eyebrow>{project.category}</Eyebrow>
@@ -330,7 +331,7 @@ function ProjectDetail({ project }: { project: Project }) {
         </div>
       </div>
     </section>
-    {!!project.gallery?.length && <section className="border-t border-teak/25 bg-sand/40 py-12 sm:py-16"><div className={shell}><Eyebrow>Project gallery</Eyebrow><div className="mt-5 grid gap-5 sm:grid-cols-2">{project.gallery.map(image => <figure key={image.src}><Photo src={image.src} alt={image.alt} className="aspect-[1.5] w-full" /><figcaption className="mt-2 text-sm text-muted">Additional presentation reference</figcaption></figure>)}</div></div></section>}
+    {!!project.gallery?.length && <section className="border-t border-teak/25 bg-sand/40 py-12 sm:py-16"><div className={shell}><Eyebrow>Project gallery</Eyebrow><div className="mt-5 grid items-start gap-5 sm:grid-cols-2">{project.gallery.map(image => <Photo key={image.src} src={image.src} alt={image.alt} className="h-auto max-h-[34rem] w-auto max-w-full" />)}</div></div></section>}
     <Cta />
   </>
 }
