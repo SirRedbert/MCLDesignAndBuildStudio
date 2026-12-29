@@ -423,7 +423,6 @@ function ProjectDetail({ project }: { project: Project }) {
             {project.slug === 'west-gallery-place' && [
               ['bedroom-tv-and-vanity', 'Bedroom TV mounted on a fluted wall between a built-in wardrobe and a marble-patterned vanity'],
               ['bedroom-feature-wall', 'Bed with a cream upholstered headboard in front of a backlit stone-look panel, beside a built-in window desk'],
-              ['bunk-room-two-views', 'Two views of the built-in bunk bed, its staircase, and the adjoining desk'],
               ['bunk-room-desk-detail', 'Built-in desk with upper cabinets and blue accent lighting beside the bunk bed stairs'],
             ].map(([name, alt]) => (
               <Photo key={name} src={`/images/west-gallery-place-${name}.webp`} alt={alt} className="h-auto max-h-[34rem] w-auto max-w-full" />

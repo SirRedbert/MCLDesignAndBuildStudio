@@ -78,7 +78,6 @@ export const projects: Project[] = [
     image: '/images/presentation-013.jpg', alt: 'Presentation photograph of an interior at West Gallery Place',
     gallery: [
       { src: '/images/west-gallery-place-media-wall.webp', alt: 'Built-in cabinetry and media wall at West Gallery Place' },
-      { src: '/images/west-gallery-place-desk.webp', alt: 'Built-in desk beneath a curtained window at West Gallery Place' },
       { src: '/images/west-gallery-place-living-room.webp', alt: 'Living room with a gray sofa, orange armchair, and illuminated display shelves' },
       { src: '/images/west-gallery-place-display-shelves.webp', alt: 'Detail of the living room media wall with lit shelving and vertical wood trim' },
       { src: '/images/west-gallery-place-kitchen-overview.webp', alt: 'Open kitchen viewed from the dining area, with counter seating and glossy cabinets' },
