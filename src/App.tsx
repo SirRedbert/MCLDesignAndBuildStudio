@@ -337,6 +337,19 @@ function ProjectDetail({ project }: { project: Project }) {
             <Photo src="/images/filomena-residences-rear-facade.webp" alt="Rear facade of Filomena Residences with timber accents and black-framed windows" className="aspect-[636/852] w-full" />
             <Photo src="/images/filomena-residences-covered-patio.webp" alt="Covered patio at Filomena Residences with a wood-paneled ceiling and glazed doors facing the garden" className="aspect-[898/676] w-full" />
           </div>
+          <div className="mt-5 grid gap-5">
+            <Photo src="/images/filomena-residences-dining-room.webp" alt="Dining room at Filomena Residences with a wood table, pendant lighting, and a staircase beside the kitchen" className="aspect-[1118/838] w-full" />
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                ['vanity-mirror', 'Wood vanity, vessel sink, and illuminated rectangular mirror'],
+                ['round-mirror', 'Bathroom with a backlit round mirror and wood-tone flooring'],
+                ['vanity-and-shower', 'Marble-patterned bathroom walls, floating wood shelves, and a glass shower'],
+                ['glass-shower', 'View from the bathroom doorway toward the glass shower and horizontal window'],
+              ].map(([name, alt]) => (
+                <Photo key={name} src={`/images/filomena-residences-${name}.webp`} alt={`${alt} at Filomena Residences`} className="aspect-[3/4] w-full" />
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </section>
