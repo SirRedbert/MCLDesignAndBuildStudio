@@ -75,4 +75,11 @@ export const projects: Project[] = [
     photoCredit: 'Architectural rendering',
     description: 'Additional project details are not yet available.',
   },
+  {
+    slug: 'fortpalm-spring', name: 'Fortpalm Spring', category: 'Residential',
+    image: '/images/fortpalm-spring-interior.webp',
+    alt: 'Fortpalm Spring living area with a sofa, a dining table, and a desk beside a curtained window',
+    photoCredit: 'Studio-supplied photo',
+    description: 'Additional project details are not yet available.',
+  },
 ]
