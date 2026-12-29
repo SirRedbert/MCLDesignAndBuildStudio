@@ -82,4 +82,11 @@ export const projects: Project[] = [
     photoCredit: 'Studio-supplied photo',
     description: 'Additional project details are not yet available.',
   },
+  {
+    slug: 'velazco-residences', name: 'Velazco Residences', category: 'Residential',
+    image: '/images/velazco-residences-rendering.webp',
+    alt: 'Architectural rendering of Velazco Residences with stacked balconies, wood cladding, and a wide roof overhang',
+    photoCredit: 'Architectural rendering',
+    description: 'Additional project details are not yet available.',
+  },
 ]
