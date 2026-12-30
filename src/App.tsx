@@ -327,7 +327,7 @@ function ProjectDetail({ project }: { project: Project }) {
           {project.facts && <dl className="mt-6">
             {project.facts.map(([term, value]) => <div key={term} className="grid grid-cols-[.85fr_1.15fr] gap-3 border-t border-teak/25 py-3 text-sm"><dt className="font-bold uppercase tracking-[.06em] text-deep-teak">{term}</dt><dd>{value}</dd></div>)}
           </dl>}
-          <p className={`${textStyle} mt-5`}>{project.description ?? 'This project is listed in the studio’s presentation. Further details are not yet available for publication.'}</p>
+          {project.description && <p className={`${textStyle} mt-5`}>{project.description}</p>}
           <div className="mt-5"><TextLink to={`/contact?project=${encodeURIComponent(project.name)}`}>Inquire about a similar project</TextLink></div>
         </div>
         {project.slug === 'velazco-residences' && (
