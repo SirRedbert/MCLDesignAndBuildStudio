@@ -3,8 +3,8 @@ import { categories, projects, services, stages, type Project } from './content'
 
 const studio = 'MCL Design and Build Studio'
 const email = 'mcldesignandbuildstudio@gmail.com'
-const phone = '+63 917 123 4567'
-const tel = 'tel:+639171234567'
+const phone = '+63 927 168 2479'
+const tel = `tel:${phone.replace(/\s/g, '')}`
 const address = 'Felix Huertas St., Sta. Cruz, Manila'
 const nav = [['Home', '/'], ['About', '/about'], ['Services', '/services'], ['Projects', '/projects'], ['Contact', '/contact']]
 const shell = 'mx-auto w-full max-w-[1500px] px-6 sm:px-10 lg:px-16'
@@ -95,11 +95,10 @@ function Header({ path }: { path: string }) {
   const [open, setOpen] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
   const active = (href: string) => href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`)
-  const headerPhone = path === '/' || path === '/about' ? '+63 927 168 2479' : phone
   return <header onKeyDown={event => { if (event.key === 'Escape' && open) { setOpen(false); toggle.current?.focus() } }}>
     <div className="bg-charcoal text-ivory">
       <div className={`${shell} flex items-center gap-5 text-sm sm:gap-7`}>
-        <a href={`tel:${headerPhone.replace(/\s/g, '')}`} className="inline-flex min-h-11 items-center gap-2 hover:text-sand"><Icon name="phone" className="h-3.5 w-3.5 text-sand" />{headerPhone}</a>
+        <a href={tel} className="inline-flex min-h-11 items-center gap-2 hover:text-sand"><Icon name="phone" className="h-3.5 w-3.5 text-sand" />{phone}</a>
         <a href={`mailto:${email}`} aria-label={`Email ${email}`} className="inline-flex min-h-11 items-center gap-2 hover:text-sand"><Icon name="email" className="h-4 w-4 text-sand" /><span className="sm:hidden">Email studio</span><span className="hidden sm:inline">{email}</span></a>
         <span className="ml-auto hidden items-center gap-2 text-sm tracking-[.09em] uppercase md:flex"><Icon name="pin" className="h-4 w-4 text-sand" />Manila, Philippines</span>
       </div>
@@ -518,7 +517,7 @@ function Contact({ query }: { query: string }) {
     <section className={`${shell} ${space} grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-14 xl:gap-24`}>
       <div><Eyebrow>Start a conversation</Eyebrow><h2 className={`${titleStyle} mt-4 max-w-[13ch] text-[clamp(2.8rem,5vw,5.4rem)]`}>Let's make space for what's next.</h2><p className={`${textStyle} mt-5 max-w-[39ch]`}>Share your project type, location, goals and any early budget or timing considerations.</p>
         <address className="mt-7 grid gap-1 not-italic">
-          <a href="tel:+639271682479" className="flex min-h-11 w-fit items-center gap-3 hover:underline"><Icon name="phone" className="size-5 shrink-0 text-deep-teak" />+63 927 168 2479</a>
+          <a href={tel} className="flex min-h-11 w-fit items-center gap-3 hover:underline"><Icon name="phone" className="size-5 shrink-0 text-deep-teak" />{phone}</a>
           <a href={`mailto:${email}`} className="flex min-h-11 w-fit max-w-full items-center gap-3 hover:underline"><Icon name="email" className="size-5 shrink-0 text-deep-teak" /><span className="break-all">{email}</span></a>
           <p className="flex min-h-11 items-center gap-3"><Icon name="pin" className="size-5 shrink-0 text-deep-teak" />{address} 1003</p>
         </address>
