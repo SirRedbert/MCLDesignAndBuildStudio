@@ -268,7 +268,7 @@ function About() {
       </div>
     </section>
     <section className={`${shell} ${space} grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16`}>
-      <div><Eyebrow>Design philosophy</Eyebrow><h2 className={`${titleStyle} mt-4 text-[clamp(2.7rem,5vw,5rem)]`}>Filipino materials. Modern expression.</h2><p className={`${textStyle} mt-5`}>Solihiya, rattan, timber and stone bring texture and warmth to modern spaces. The studio’s design language draws on Filipino craft, midcentury forms and the way daylight and gardens connect indoors with out.</p></div>
+      <div><Eyebrow>Design philosophy</Eyebrow><h2 className={`${titleStyle} mt-4 text-[clamp(2.7rem,5vw,5rem)]`}>Designed with Purpose. Built with Integrity.</h2><p className={`${textStyle} mt-5`}>At MCL Design and Build Studio, we believe that meaningful architecture begins with understanding people, culture, and place. We embrace natural materials, honest textures, thoughtful proportions, and the harmony between indoor and outdoor spaces. Beyond aesthetics, we design with purpose, build with integrity, and create spaces that reflect the individuality of those who inhabit them. Every space should tell a story, serve a purpose, and stand the test of time.</p></div>
       <figure><Photo src="/images/tropical-interior-small.webp" alt="Material and indoor–outdoor design inspiration for a tropical Filipino home" className="aspect-[1.5] w-full" /><figcaption className="mt-3 text-sm text-muted">Illustrative design inspiration.</figcaption></figure>
     </section>
     <Cta />
