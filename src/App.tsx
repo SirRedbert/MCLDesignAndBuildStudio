@@ -98,7 +98,7 @@ function Header({ path }: { path: string }) {
   return <header onKeyDown={event => { if (event.key === 'Escape' && open) { setOpen(false); toggle.current?.focus() } }}>
     <div className="bg-charcoal text-ivory">
       <div className={`${shell} flex items-center gap-5 text-sm sm:gap-7`}>
-        <a href={path === '/about' ? 'tel:+63927168249' : tel} className="inline-flex min-h-11 items-center gap-2 hover:text-sand"><Icon name="phone" className="h-3.5 w-3.5 text-sand" />{path === '/about' ? '+63 927 168 249' : phone}</a>
+        <a href={path === '/about' ? 'tel:+639271682479' : tel} className="inline-flex min-h-11 items-center gap-2 hover:text-sand"><Icon name="phone" className="h-3.5 w-3.5 text-sand" />{path === '/about' ? '+63 927 168 2479' : phone}</a>
         <a href={`mailto:${email}`} aria-label={`Email ${email}`} className="inline-flex min-h-11 items-center gap-2 hover:text-sand"><Icon name="email" className="h-4 w-4 text-sand" /><span className="sm:hidden">Email studio</span><span className="hidden sm:inline">{email}</span></a>
         <span className="ml-auto hidden items-center gap-2 text-sm tracking-[.09em] uppercase md:flex"><Icon name="pin" className="h-4 w-4 text-sand" />Manila, Philippines</span>
       </div>
