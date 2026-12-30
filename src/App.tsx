@@ -312,6 +312,7 @@ function Projects() {
 
 function ProjectDetail({ project }: { project: Project }) {
   const cover = portfolioCovers[project.slug]
+  const photoCredit = project.photoCredit ?? (cover ? 'Studio-supplied project photograph' : 'Studio presentation reference')
   const isCleoGallery = project.slug === 'cleo-by-the-blue-leaf'
   return <>
     <section className={`${shell} pt-6 pb-12 lg:pt-8 lg:pb-20`}>
@@ -319,7 +320,7 @@ function ProjectDetail({ project }: { project: Project }) {
       <div className="mt-7 grid gap-8 lg:grid-cols-[1.18fr_.82fr] lg:items-center lg:gap-14">
         <figure>
           <Photo src={cover ?? project.image} alt={project.alt} className="aspect-[1.42] w-full" eager />
-          <figcaption className="mt-3 text-sm text-muted">{project.photoCredit ?? (cover ? 'Studio-supplied project photograph' : 'Studio presentation reference')} · Publication approval pending.</figcaption>
+          <figcaption className="mt-3 text-sm text-muted pt-[0px]">{photoCredit}{photoCredit === 'Studio-supplied project photograph' ? '' : ' · Publication approval pending.'}</figcaption>
         </figure>
         <div>
           <Eyebrow>{project.category}</Eyebrow>
