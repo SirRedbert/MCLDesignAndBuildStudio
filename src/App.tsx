@@ -264,7 +264,7 @@ function About() {
     <section className={`border-y border-teak/25 bg-sand/45 ${space}`}>
       <div className={`${shell} grid gap-8 md:grid-cols-[1fr_.78fr] md:items-center lg:gap-16`}>
         <div><Eyebrow>Our principal</Eyebrow><h2 className={`${titleStyle} mt-4 max-w-[19ch] text-[clamp(2.7rem,5vw,5rem)]`}>Architect Maria Conchita Lagman Lim</h2><p className={`${textStyle} mt-4`}>Principal, MCL Design and Build Studio.</p></div>
-        <figure className="grid min-h-60 place-items-center border border-teak/35 bg-ivory p-8 sm:min-h-72"><figcaption className="max-w-[24ch] text-center text-sm text-muted">Professional portrait and biography pending studio approval.</figcaption></figure>
+        <figure className="grid min-h-60 place-items-center border border-teak/35 bg-ivory p-8 sm:min-h-72"><figcaption className="max-w-[24ch] text-center text-sm text-muted">Need more details? We’re happy to help! Email us.</figcaption></figure>
       </div>
     </section>
     <section className={`${shell} ${space} grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16`}>
@@ -299,7 +299,6 @@ function Projects() {
       <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2 border-b border-teak/25 pb-6">
         {categories.map(option => <button key={option} type="button" aria-pressed={category === option} onClick={() => setCategory(option)} className={`min-h-11 border px-4 text-sm font-bold transition-colors ${category === option ? 'border-charcoal bg-charcoal text-ivory' : 'border-teak/45 hover:bg-sand'}`}>{option}</button>)}
       </div>
-      <p className="my-5 text-sm text-muted" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'project' : 'projects'} · Project imagery pending publication approval.</p>
       {filtered.length ? <div className="grid items-start gap-x-8 gap-y-11 sm:grid-cols-2">{filtered.map((project, i) => {
         const src = portfolioCovers[project.slug]
         const alt = project.slug === 'gallery-mira-nila' ? 'Gallery Mira Nila entrance and glass canopy beside a mature tree' : project.alt
