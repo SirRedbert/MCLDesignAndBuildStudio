@@ -298,6 +298,7 @@ function Projects() {
     <section className={`${shell} py-10 lg:pb-24`}>
       <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2 border-b border-teak/25 pb-6">
         {categories.map(option => <button key={option} type="button" aria-pressed={category === option} onClick={() => setCategory(option)} className={`min-h-11 border px-4 text-sm font-bold transition-colors ${category === option ? 'border-charcoal bg-charcoal text-ivory' : 'border-teak/45 hover:bg-sand'}`}>{option}</button>)}
+        <p className="mt-3 w-full text-sm text-muted">Need more details? We’re happy to help! Email us.</p>
       </div>
       {filtered.length ? <div className="grid items-start gap-x-8 gap-y-11 sm:grid-cols-2">{filtered.map((project, i) => {
         const src = portfolioCovers[project.slug]
