@@ -517,7 +517,7 @@ function Contact({ query }: { query: string }) {
     <section className={`${shell} ${space} grid gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-14 xl:gap-24`}>
       <div><Eyebrow>Start a conversation</Eyebrow><h2 className={`${titleStyle} mt-4 max-w-[13ch] text-[clamp(2.8rem,5vw,5.4rem)]`}>Let's make space for what's next.</h2><p className={`${textStyle} mt-5 max-w-[39ch]`}>Share your project type, location, goals and any early budget or timing considerations.</p>
         <address className="mt-7 grid gap-1 not-italic">
-          <a href={tel} className="flex min-h-11 w-fit items-center gap-3 hover:underline"><Icon name="phone" className="size-5 shrink-0 text-deep-teak" />{phone}</a>
+          <a href="tel:+639271682479" className="flex min-h-11 w-fit items-center gap-3 hover:underline"><Icon name="phone" className="size-5 shrink-0 text-deep-teak" />+63 927 168 2479</a>
           <a href={`mailto:${email}`} className="flex min-h-11 w-fit max-w-full items-center gap-3 hover:underline"><Icon name="email" className="size-5 shrink-0 text-deep-teak" /><span className="break-all">{email}</span></a>
           <p className="flex min-h-11 items-center gap-3"><Icon name="pin" className="size-5 shrink-0 text-deep-teak" />{address} 1003</p>
         </address>
